@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "timezone": "Australia/Sydney",
+  "osvVulnerabilityAlerts": true,
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 5,
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"]
+  },
+  "packageRules": [
+    {
+      "description": "Patch, pin and digest updates merge automatically once CI passes (never merges without tests)",
+      "matchUpdateTypes": ["patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Minor updates grouped into one weekly PR for review",
+      "matchUpdateTypes": ["minor"],
+      "groupName": "weekly minor updates",
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "Major updates grouped into one weekly PR for review",
+      "matchUpdateTypes": ["major"],
+      "groupName": "weekly major updates",
+      "schedule": ["before 6am on monday"]
+    }
+  ]
+}
